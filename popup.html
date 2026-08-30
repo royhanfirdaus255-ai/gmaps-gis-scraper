@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+    body { width: 340px; font-family: 'Nunito', sans-serif; padding: 15px; margin: 0; background: #f4f7fe; color: #333; }
+    h3 { margin: 0 0 10px 0; font-size: 16px; color: #1a1c29; font-weight: 700; border-bottom: 2px solid #4318ff; padding-bottom: 5px;}
+    .card { background: white; padding: 12px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); margin-bottom: 12px; }
+    label.title { font-size: 11px; font-weight: 700; color: #a3aed0; display: block; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+    input[type="number"], input[type="text"] { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #e0e5f2; border-radius: 8px; font-size: 13px; font-family: inherit; color: #1a1c29; font-weight: 600; outline: none; background: #f4f7fe; margin-bottom: 5px;}
+    .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .checkbox-label { font-size: 12px; font-weight: 600; color: #2b3674; display: flex; align-items: center; cursor: pointer; }
+    .checkbox-label input { margin-right: 6px; accent-color: #4318ff; width: 14px; height: 14px; cursor: pointer; }
+    .btn-group { display: flex; gap: 8px; margin-bottom: 10px; }
+    button { flex: 1; padding: 10px; font-size: 13px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+    #startBtn { background-color: #4318ff; color: white; }
+    #startBtn:hover:not(:disabled) { background-color: #3311db; }
+    #startBtn:disabled { background-color: #a3aed0; cursor: not-allowed; }
+    #stopBtn { background-color: #fff; color: #e11d48; border: 1px solid #ffe4e6; }
+    #stopBtn:hover:not(:disabled) { background-color: #fff1f2; }
+    #stopBtn:disabled { color: #a3aed0; border-color: #e0e5f2; cursor: not-allowed; }
+    #dbBtn { background-color: #0f9d58; color: white; width: 100%; margin-bottom: 10px;}
+    #status { font-size: 11px; font-weight: 600; padding: 10px; background: #fff; border-radius: 8px; color: #a3aed0; text-align: center; border: 1px solid #e0e5f2;}
+  </style>
+</head>
+<body>
+  <h3>GIS Scraper Pro v4.6</h3>
+  <div class="card">
+    <label class="title">Nama Sesi / Proyek</label>
+    <input type="text" id="sessionName" placeholder="Contoh: Survey Indomaret">
+  </div>
+  <div class="card">
+    <label class="title">Target Maksimal (0 = Tanpa Batas)</label>
+    <input type="number" id="maxItems" value="0" min="0" step="50">
+  </div>
+  <div class="card">
+    <label class="title">Filter Atribut Lengkap</label>
+    <div class="checkbox-grid">
+      <label class="checkbox-label"><input type="checkbox" id="chk-koordinat" checked> Koordinat</label>
+      <label class="checkbox-label"><input type="checkbox" id="chk-wilayah" checked> Wilayah (Offline)</label>
+      <label class="checkbox-label"><input type="checkbox" id="chk-kategori" checked> Kategori</label>
+      <label class="checkbox-label"><input type="checkbox" id="chk-alamat" checked> Alamat</label>
+      <label class="checkbox-label"><input type="checkbox" id="chk-telepon" checked> Telepon</label>
+      <label class="checkbox-label"><input type="checkbox" id="chk-rating" checked> Rating & Ulasan</label>
+      <label class="checkbox-label"><input type="checkbox" id="chk-website" checked> Website</label>
+      <label class="checkbox-label"><input type="checkbox" id="chk-gambar" checked> Gambar</label>
+      <label class="checkbox-label"><input type="checkbox" id="chk-url" checked> URL Maps</label>
+      <label class="checkbox-label"><input type="checkbox" id="chk-wkt" checked> Format WKT</label>
+    </div>
+  </div>
+  <div class="btn-group">
+    <button id="startBtn">Mulai Scraping</button>
+    <button id="stopBtn" disabled>Berhenti</button>
+  </div>
+  <button id="dbBtn">Buka Database Sesi Tersimpan</button>
+  <div id="status">Siap digunakan.</div>
+  <script src="popup.js"></script>
+</body>
+</html>

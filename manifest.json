@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "GMaps GIS Scraper Pro",
+  "version": "4.6",
+  "description": "Full GIS platform: Offline Admin Tagging, Local Map Preview, IndexedDB Sessions, Real XLSX, Stats, and Smart Dedup.",
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage"],
+  "action": {"default_popup": "popup.html"},
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.google.com/maps/*", "https://www.google.co.id/maps/*"],
+      "js": ["libs/xlsx.full.min.js", "libs/leaflet.js", "districts-data.js", "content.js"],
+      "css": ["libs/leaflet.css", "content.css"]
+    }
+  ]
+}
